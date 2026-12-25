@@ -1,0 +1,45 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|compact|fork|clear)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"${PLUGIN_ROOT}/hooks/session.py\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"python -B (Join-Path ([Environment]::GetEnvironmentVariable('PLUGIN_ROOT')) 'hooks/session.py')\"",
+            "timeout": 5,
+            "statusMessage": "恢复 RevGame 项目约定"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"${PLUGIN_ROOT}/hooks/session.py\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"python -B (Join-Path ([Environment]::GetEnvironmentVariable('PLUGIN_ROOT')) 'hooks/session.py')\"",
+            "timeout": 5,
+            "statusMessage": "匹配 RevGame 技能和验收渠道"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|PowerShell|exec_command|functions\\.exec|mcp__revolution_unity__rev_(call|run))$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"${PLUGIN_ROOT}/hooks/session.py\"",
+            "commandWindows": "powershell.exe -NoProfile -NonInteractive -Command \"python -B (Join-Path ([Environment]::GetEnvironmentVariable('PLUGIN_ROOT')) 'hooks/session.py')\"",
+            "timeout": 5,
+            "statusMessage": "核对 RevGame Unity 操作渠道"
+          }
+        ]
+      }
+    ]
+  }
+}
